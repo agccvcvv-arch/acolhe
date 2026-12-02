@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acolhe - Apoio Psicológico Personalizado</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Coração do logo (imagem) */
+        .logo .logo-coracao {
+            height: 32px;
+            width: auto;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img class="logo-coracao" src="data:image/png;base64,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" alt="Acolhe">
+                <span>Acolhe</span>
+            </div>
+            <nav class="nav" id="nav">
+                <a href="#inicio">Início</a>
+                <a href="#ajuda">Ajuda</a>
+                <a href="#como-funciona">Como Funciona</a>
+                <a href="#ferramentas">Cuidar de si</a>
+                <a href="#atividades">Atividades</a>
+                <a href="#especialista">Especialista</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Você não está sozinho</h1>
+                <p class="hero-subtitle">
+                    Apoio psicológico personalizado, gratuito e confiável.<br>
+                    Atendimento com especialistas + atividades perto de você.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#especialista" class="btn btn-primary">Falar com Especialista</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ajuda" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Precisa de ajuda agora?</h2>
+            <p class="section-desc">Ligações gratuitas, 24 horas por dia.</p>
+            <div class="ajuda-botoes">
+                <a href="tel:188" class="btn btn-primary" style="background:#4a69d6;color:#fff;border:2px solid #4a69d6;"><i class="fas fa-phone"></i> CVV – 188</a>
+                <a href="tel:192" class="btn btn-secondary" style="background:#fff;color:#4a69d6;border:2px solid #4a69d6;"><i class="fas fa-ambulance"></i> SAMU – 192</a>
+            </div>
+            <p class="ajuda-nota">Em risco imediato, ligue 192 ou vá à UPA ou ao CAPS mais próximo. O CVV também atende por chat em <a href="https://www.cvv.org.br" target="_blank" rel="noopener">cvv.org.br</a>.</p>
+        </div>
+    </section>
+
+    <section id="como-funciona" class="section">
+        <div class="container">
+            <h2 class="section-title">Como funciona</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-user-md"></i></div>
+                    <h3>Atendimento Personalizado</h3>
+                    <p>Converse com um especialista de forma segura e adaptada ao seu caso.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>Atividades Perto de Você</h3>
+                    <p>Receba sugestões de atividades e grupos próximos usando sua localização.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ferramentas" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Cuidar de si</h2>
+            <p class="section-desc">Pequenas ferramentas para o dia a dia. Nada aqui substitui ajuda profissional.</p>
+            <div class="ferr-grid">
+
+                <div class="ferr-card">
+                    <h3>Respiração guiada</h3>
+                    <p class="ferr-desc">Siga o círculo por alguns minutos.</p>
+                    <div class="resp-area">
+                        <div class="resp-circulo" id="circuloResp"></div>
+                        <p id="textoResp">Pronto para começar?</p>
+                        <button type="button" class="btn btn-primary" id="btnResp">Iniciar</button>
+                    </div>
+                </div>
+
+                <div class="ferr-card">
+                    <h3>Como você está hoje?</h3>
+                    <p class="ferr-desc">Escolha e receba uma sugestão. Não é diagnóstico.</p>
+                    <div class="opcoes-checkin" id="opcoesCheckin">
+                        <button type="button" data-estado="ansioso">😰 Ansioso</button>
+                        <button type="button" data-estado="triste">😔 Triste</button>
+                        <button type="button" data-estado="cansado">😴 Cansado</button>
+                        <button type="button" data-estado="bem">🙂 Bem</button>
+                    </div>
+                    <p class="resp-final" id="respostaCheckin" style="display:none;"></p>
+                </div>
+
+                <div class="ferr-card">
+                    <h3>Diário de humor</h3>
+                    <p class="ferr-desc">Fica salvo só neste aparelho. Ninguém recebe.</p>
+                    <div class="humor-emojis" id="humorEmojis">
+                        <button type="button" data-emoji="😄">😄</button>
+                        <button type="button" data-emoji="🙂">🙂</button>
+                        <button type="button" data-emoji="😐">😐</button>
+                        <button type="button" data-emoji="😔">😔</button>
+                        <button type="button" data-emoji="😢">😢</button>
+                    </div>
+                    <input type="text" id="notaHumor" maxlength="120" placeholder="Uma frase sobre o seu dia (opcional)" style="width:100%;padding:10px;border:1px solid #d5dcf0;border-radius:10px;margin-bottom:10px;">
+                    <button type="button" class="btn btn-primary" id="btnSalvarHumor">Salvar</button>
+                    <ul class="diario-lista" id="diarioLista"></ul>
+                    <button type="button" class="btn-apagar" id="btnApagarDiario" style="display:none;">Apagar meu diário</button>
+                </div>
+
+                <div class="ferr-card">
+                    <h3>Mensagem de acolhimento</h3>
+                    <p class="ferr-desc">Toque e receba um lembrete gentil.</p>
+                    <p class="resp-final" id="fraseAcolhimento">💙 Você importa.</p>
+                    <button type="button" class="btn btn-secondary" id="btnFrase">Outra mensagem</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="atividades" class="section">
+        <div class="container">
+            <h2 class="section-title">Atividades perto de você</h2>
+            <p class="section-desc">Permita o acesso à localização para receber sugestões personalizadas.</p>
+
+            <div class="location-box">
+                <button id="btnLocalizacao" class="btn btn-primary">
+                    <i class="fas fa-location-arrow"></i> Usar minha localização
+                </button>
+                <p id="statusLocalizacao" class="status-text"></p>
+            </div>
+
+            <div class="atividades-grid" id="atividadesGrid">
+            </div>
+        </div>
+    </section>
+
+    <section id="especialista" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Falar com um Especialista</h2>
+            <p class="section-desc">Atendimento personalizado e confidencial.</p>
+
+            <form class="form-especialista" id="formEspecialista">
+                <div class="form-group">
+                    <label for="nome">Seu nome (pode ser fictício)</label>
+                    <input type="text" id="nome" placeholder="Como prefere ser chamado?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="assunto">Sobre o que gostaria de conversar?</label>
+                    <select id="assunto" required>
+                        <option value="">Selecione...</option>
+                        <option value="ansiedade">Ansiedade</option>
+                        <option value="depressao">Tristeza / Depressão</option>
+                        <option value="estresse">Estresse</option>
+                        <option value="relacionamentos">Relacionamentos</option>
+                        <option value="autoestima">Autoestima</option>
+                        <option value="outro">Outro assunto</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensagem">Conte um pouco (opcional)</label>
+                    <textarea id="mensagem" rows="4" placeholder="Pode escrever o que quiser..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Seu e-mail (opcional, só se quiser resposta)</label>
+                    <input type="email" id="email" placeholder="voce@exemplo.com">
+                </div>
+
+                <div class="form-group">
+                    <label style="display:flex;gap:8px;align-items:flex-start;font-weight:normal;">
+                        <input type="checkbox" id="compartilharLocal" style="margin-top:4px;">
+                        <span>Aceito compartilhar minha localização aproximada (cerca de 1 km) com o criador do site, só neste teste. Posso deixar desmarcado.</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-comment-medical"></i> Solicitar Atendimento
+                </button>
+            </form>
+
+            <div id="sucessoMsg" class="sucesso-msg" style="display: none;">
+                <i class="fas fa-check-circle"></i>
+                <p>Pedido enviado! Em um serviço real, um especialista entraria em contato em breve.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="aviso">
+        <div class="container">
+            <h3><i class="fas fa-exclamation-triangle"></i> Aviso Importante</h3>
+            <p>
+                Este é apenas um <strong>protótipo demonstrativo</strong>. Não oferece atendimento psicológico real.
+                Se você está passando por um momento difícil, procure ajuda profissional:
+            </p>
+            <ul>
+                <li><strong>CVV</strong> – 188 (24h, gratuito)</li>
+                <li><strong>CAPS</strong> – Centro de Atenção Psicossocial da sua cidade</li>
+                <li><strong>SAMU</strong> – 192</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Acolhe — Protótipo de demonstração</p>
+            <p>Feito com carinho para fins educativos</p>
+        </div>
+    </footer>
+
+    <script>
+/* ===== Estilos extras (injetados aqui pra você só trocar este arquivo) ===== */
+const estilosExtras = document.createElement('style');
+estilosExtras.textContent = `
+.alerta-crise{background:#fff4e5;border:2px solid #f59e0b;color:#7a4300;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:.95rem}
+.alerta-crise a{color:#b45309;font-weight:700}
+.btn-salvar{margin-top:8px;padding:6px 12px;border-radius:999px;border:1px solid #6c8cff;background:transparent;color:#4a69d6;cursor:pointer;font-size:.85rem}
+.btn-salvar.salvo{background:#4a69d6;color:#fff}
+.nav a.ativo{font-weight:700;text-decoration:underline}
+.tag-demo{display:inline-block;font-size:.75rem;opacity:.75;margin-bottom:8px}
+`;
+document.head.appendChild(estilosExtras);
+
+/* ===== Menu mobile ===== */
+const menuToggle = document.getElementById('menuToggle');
+const nav = document.getElementById('nav');
+
+menuToggle.addEventListener('click', () => nav.classList.toggle('active'));
+
+document.querySelectorAll('.nav a').forEach(link => {
+    link.addEventListener('click', () => nav.classList.remove('active'));
+});
+
+/* Rolagem suave */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const alvo = document.querySelector(this.getAttribute('href'));
+        if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+});
+
+/* Destaca no menu a seção onde a pessoa está */
+const secoes = document.querySelectorAll('section[id]');
+const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach(entrada => {
+        if (entrada.isIntersecting) {
+            document.querySelectorAll('.nav a').forEach(a => {
+                a.classList.toggle('ativo', a.getAttribute('href') === '#' + entrada.target.id);
+            });
+        }
+    });
+}, { rootMargin: '-40% 0px -55% 0px' });
+secoes.forEach(s => observador.observe(s));
+
+/* ===== Ferramentas de autocuidado ===== */
+const estilosFerr = document.createElement('style');
+estilosFerr.textContent = `
+.ajuda-botoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.ajuda-nota{text-align:center;font-size:.9rem;opacity:.85}
+.ferr-grid{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:768px){.ferr-grid{grid-template-columns:1fr 1fr}}
+.ferr-card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.ferr-card h3{margin-bottom:6px}
+.ferr-desc{opacity:.8;margin-bottom:14px;font-size:.95rem}
+.resp-area{display:flex;flex-direction:column;align-items:center;gap:10px}
+.resp-circulo{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#8fb0ff,#4a69d6);margin:24px 0}
+.opcoes-checkin,.humor-emojis{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.opcoes-checkin button{padding:8px 14px;border-radius:999px;border:1px solid #6c8cff;background:#fff;color:#4a69d6;cursor:pointer}
+.opcoes-checkin button.sel{background:#4a69d6;color:#fff}
+.humor-emojis button{font-size:1.7rem;background:none;border:2px solid transparent;border-radius:12px;padding:4px 8px;cursor:pointer}
+.humor-emojis button.sel{border-color:#4a69d6;background:#eef2ff}
+.resp-final{margin:10px 0;padding:12px;background:#eef2ff;border-radius:10px}
+.diario-lista{list-style:none;padding:0;margin:14px 0 0;font-size:.92rem}
+.diario-lista li{padding:6px 0;border-bottom:1px solid #eef0f8}
+.btn-apagar{margin-top:10px;background:none;border:none;color:#b45309;text-decoration:underline;cursor:pointer;font-size:.85rem}
+.ajuda-botoes .btn,.ferr-card .btn{background:#4a69d6 !important;color:#fff !important;border:2px solid #4a69d6 !important}
+.ajuda-botoes .btn-secondary,.ferr-card .btn-secondary,#sucessoMsg .btn-secondary{background:#fff !important;color:#4a69d6 !important;border:2px solid #4a69d6 !important}
+`;
+document.head.appendChild(estilosFerr);
+
+/* 1. Respiração guiada (4s inspira, 4s segura, 6s solta) */
+const circuloResp = document.getElementById('circuloResp');
+const textoResp = document.getElementById('textoResp');
+const btnResp = document.getElementById('btnResp');
+let respAtiva = false;
+let respTimer = null;
+
+function faseResp(texto, escala, segundos, proxima) {
+    textoResp.textContent = texto;
+    circuloResp.style.transition = `transform ${segundos}s ease-in-out`;
+    circuloResp.style.transform = `scale(${escala})`;
+    respTimer = setTimeout(proxima, segundos * 1000);
+}
+function cicloResp() {
+    if (!respAtiva) return;
+    faseResp('Inspire…', 1.35, 4, () =>
+        faseResp('Segure…', 1.35, 4, () =>
+            faseResp('Solte devagar…', 1, 6, cicloResp)));
+}
+btnResp.addEventListener('click', () => {
+    respAtiva = !respAtiva;
+    if (respAtiva) {
+        btnResp.textContent = 'Parar';
+        cicloResp();
+    } else {
+        clearTimeout(respTimer);
+        btnResp.textContent = 'Iniciar';
+        textoResp.textContent = 'Muito bem. Respire no seu ritmo.';
+        circuloResp.style.transform = 'scale(1)';
+    }
+});
+
+/* 2. Como você está hoje? */
+const sugestoesCheckin = {
+    ansioso: 'Tente a respiração guiada aqui ao lado por 1 minuto. Beba um pouco de água e olhe pela janela por um instante.',
+    triste: 'Não tem problema não estar bem. Que tal falar com alguém de confiança? Se pesar demais, o CVV (188) escuta você a qualquer hora.',
+    cansado: 'Seu corpo pode estar pedindo uma pausa. Descanse alguns minutos, alongue-se ou tome um copo d’água.',
+    bem: 'Que bom! Aproveite para registrar no diário e fazer algo de que você gosta.'
+};
+const opcoesCheckin = document.querySelectorAll('#opcoesCheckin button');
+const respostaCheckin = document.getElementById('respostaCheckin');
+opcoesCheckin.forEach(btn => {
+    btn.addEventListener('click', () => {
+        opcoesCheckin.forEach(b => b.classList.remove('sel'));
+        btn.classList.add('sel');
+        respostaCheckin.textContent = sugestoesCheckin[btn.dataset.estado];
+        respostaCheckin.style.display = 'block';
+    });
+});
+
+/* 3. Diário de humor (salvo só no aparelho, via localStorage) */
+const CHAVE_DIARIO = 'acolhe_diario';
+const humorBotoes = document.querySelectorAll('#humorEmojis button');
+const notaHumor = document.getElementById('notaHumor');
+const diarioLista = document.getElementById('diarioLista');
+const btnApagarDiario = document.getElementById('btnApagarDiario');
+let emojiEscolhido = null;
+
+function lerDiario() {
+    try { return JSON.parse(localStorage.getItem(CHAVE_DIARIO)) || []; }
+    catch (e) { return []; }
+}
+function gravarDiario(lista) {
+    try { localStorage.setItem(CHAVE_DIARIO, JSON.stringify(lista)); } catch (e) { /* sem espaço ou bloqueado */ }
+}
+function desenharDiario() {
+    const lista = lerDiario();
+    diarioLista.innerHTML = '';
+    lista.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.emoji}  ${item.data}${item.nota ? ' — ' + item.nota : ''}`;
+        diarioLista.appendChild(li);
+    });
+    btnApagarDiario.style.display = lista.length ? 'inline-block' : 'none';
+}
+humorBotoes.forEach(btn => {
+    btn.addEventListener('click', () => {
+        humorBotoes.forEach(b => b.classList.remove('sel'));
+        btn.classList.add('sel');
+        emojiEscolhido = btn.dataset.emoji;
+    });
+});
+document.getElementById('btnSalvarHumor').addEventListener('click', () => {
+    if (!emojiEscolhido) { alert('Escolha um emoji primeiro 🙂'); return; }
+    const lista = lerDiario();
+    lista.unshift({
+        emoji: emojiEscolhido,
+        nota: notaHumor.value.trim(),
+        data: new Date().toLocaleDateString('pt-BR')
+    });
+    gravarDiario(lista.slice(0, 7)); // guarda só os 7 últimos
+    notaHumor.value = '';
+    humorBotoes.forEach(b => b.classList.remove('sel'));
+    emojiEscolhido = null;
+    desenharDiario();
+});
+btnApagarDiario.addEventListener('click', () => {
+    if (confirm('Apagar todo o seu diário deste aparelho?')) {
+        try { localStorage.removeItem(CHAVE_DIARIO); } catch (e) {}
+        desenharDiario();
+    }
+});
+desenharDiario();
+
+/* 4. Mensagem de acolhimento */
+const frases = [
+    '💙 Você importa, mesmo nos dias difíceis.',
+    '🌱 Um passo pequeno hoje já é um passo.',
+    '🫶 Pedir ajuda é um ato de coragem, não de fraqueza.',
+    '🌤️ Sentimentos passam, mesmo quando não parece.',
+    '☕ Você não precisa resolver tudo hoje.',
+    '🤝 Você não está sozinho(a).',
+    '🌙 Descansar também é cuidar de si.',
+    '✨ Respire. Você já superou dias difíceis antes.'
+];
+const fraseAcolhimento = document.getElementById('fraseAcolhimento');
+let ultimaFrase = 0;
+document.getElementById('btnFrase').addEventListener('click', () => {
+    let i;
+    do { i = Math.floor(Math.random() * frases.length); } while (i === ultimaFrase);
+    ultimaFrase = i;
+    fraseAcolhimento.textContent = frases[i];
+});
+
+/* ===== Atividades e localização ===== */
+const btnLocalizacao = document.getElementById('btnLocalizacao');
+const statusLocalizacao = document.getElementById('statusLocalizacao');
+const atividadesGrid = document.getElementById('atividadesGrid');
+
+const atividadesExemplo = [
+    { icon: 'fas fa-walking', titulo: 'Caminhada em Grupo', descricao: 'Grupo de caminhada matinal no parque mais próximo. Toda terça e quinta às 7h.' },
+    { icon: 'fas fa-users', titulo: 'Roda de Conversa', descricao: 'Encontro semanal sobre ansiedade e bem-estar. Ambiente acolhedor e gratuito.' },
+    { icon: 'fas fa-spa', titulo: 'Meditação Guiada', descricao: 'Sessão de meditação ao ar livre. Domingo às 9h no parque da cidade.' },
+    { icon: 'fas fa-book-open', titulo: 'Clube do Livro', descricao: 'Leitura e conversa sobre saúde mental. Encontros quinzenais.' },
+    { icon: 'fas fa-palette', titulo: 'Oficina de Arte', descricao: 'Expressão através da arte. Materiais fornecidos. Toda quarta-feira.' },
+    { icon: 'fas fa-music', titulo: 'Música e Relaxamento', descricao: 'Sessão de música ao vivo e relaxamento. Ambiente calmo e seguro.' }
+];
+
+function mostrarAtividades() {
+    atividadesGrid.innerHTML = '';
+
+    const aviso = document.createElement('p');
+    aviso.className = 'tag-demo';
+    aviso.style.gridColumn = '1 / -1';
+    aviso.textContent = 'Exemplos de demonstração. Num serviço real, estas sugestões viriam de locais próximos.';
+    atividadesGrid.appendChild(aviso);
+
+    atividadesExemplo.forEach(ativ => {
+        const card = document.createElement('div');
+        card.className = 'atividade-card';
+
+        const icone = document.createElement('div');
+        icone.className = 'atividade-icon';
+        icone.innerHTML = `<i class="${ativ.icon}"></i>`;
+
+        const corpo = document.createElement('div');
+        const h4 = document.createElement('h4');
+        h4.textContent = ativ.titulo;
+        const p = document.createElement('p');
+        p.textContent = ativ.descricao;
+
+        const salvar = document.createElement('button');
+        salvar.type = 'button';
+        salvar.className = 'btn-salvar';
+        salvar.textContent = 'Tenho interesse';
+        salvar.addEventListener('click', () => {
+            const salvo = salvar.classList.toggle('salvo');
+            salvar.textContent = salvo ? '✓ Salvo' : 'Tenho interesse';
+        });
+
+        corpo.append(h4, p, salvar);
+        card.append(icone, corpo);
+        atividadesGrid.appendChild(card);
+    });
+}
+
+btnLocalizacao.addEventListener('click', () => {
+    if (!navigator.geolocation) {
+        statusLocalizacao.textContent = 'Seu navegador não suporta geolocalização. Mostrando atividades gerais.';
+        mostrarAtividades();
+        return;
+    }
+
+    btnLocalizacao.disabled = true;
+    statusLocalizacao.textContent = 'Buscando sua localização...';
+
+    navigator.geolocation.getCurrentPosition(
+        () => {
+            // Não guardamos nem mostramos coordenadas: a localização não sai do seu aparelho.
+            statusLocalizacao.textContent = 'Localização permitida! Veja as sugestões abaixo.';
+            btnLocalizacao.disabled = false;
+            mostrarAtividades();
+        },
+        () => {
+            statusLocalizacao.textContent = 'Não foi possível obter a localização. Mostrando atividades gerais.';
+            btnLocalizacao.disabled = false;
+            mostrarAtividades();
+        },
+        { timeout: 10000 }
+    );
+});
+
+/* ===== Formulário (demonstração: nada é enviado nem guardado) ===== */
+const formEspecialista = document.getElementById('formEspecialista');
+const sucessoMsg = document.getElementById('sucessoMsg');
+
+const btnNovoPedido = document.createElement('button');
+btnNovoPedido.type = 'button';
+btnNovoPedido.className = 'btn btn-secondary';
+btnNovoPedido.textContent = 'Fazer outro pedido';
+sucessoMsg.appendChild(btnNovoPedido);
+
+/* >>> TROQUE pelo seu e-mail. Os pedidos de teste chegam nele. <<< */
+const EMAIL_DESTINO = 'Samara.ezapecemic@gmail.com';
+
+/* Aviso acima do formulário */
+const avisoForm = document.createElement('p');
+avisoForm.className = 'tag-demo';
+avisoForm.textContent = 'Envio de TESTE: o pedido chega ao e-mail do criador do site, não a um psicólogo. Não escreva dados sensíveis. A localização só é enviada se você marcar a caixinha. Em crise, ligue 188 (CVV).';
+formEspecialista.parentNode.insertBefore(avisoForm, formEspecialista);
+
+/* Mensagem de erro */
+const erroForm = document.createElement('p');
+erroForm.className = 'alerta-crise';
+erroForm.style.display = 'none';
+erroForm.textContent = 'Não foi possível enviar agora. Tente de novo em instantes.';
+formEspecialista.appendChild(erroForm);
+
+/* Localização aproximada: só é pedida se a pessoa marcar a caixinha.
+   Arredondamos para 2 casas decimais (cerca de 1 km) pra não mostrar o ponto exato. */
+function obterLocalizacaoAproximada() {
+    return new Promise((resolve) => {
+        if (!navigator.geolocation) return resolve(null);
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                const lat = pos.coords.latitude.toFixed(2);
+                const lng = pos.coords.longitude.toFixed(2);
+                resolve(`${lat}, ${lng} (aprox.) https://www.google.com/maps?q=${lat},${lng}`);
+            },
+            () => resolve(null),
+            { timeout: 8000 }
+        );
+    });
+}
+
+formEspecialista.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    erroForm.style.display = 'none';
+
+    const botao = formEspecialista.querySelector('button[type="submit"]');
+    const textoOriginal = botao.innerHTML;
+    botao.disabled = true;
+    botao.textContent = 'Enviando...';
+
+    const nome = document.getElementById('nome').value.trim();
+    const assunto = document.getElementById('assunto').value;
+    const mensagem = document.getElementById('mensagem').value.trim();
+    const emailPessoa = document.getElementById('email').value.trim();
+    const aceitouLocal = document.getElementById('compartilharLocal').checked;
+    const localizacao = aceitouLocal ? await obterLocalizacaoAproximada() : null;
+
+    const dados = {
+        _subject: 'Acolhe (teste): novo pedido de atendimento',
+        nome: nome,
+        assunto: assunto,
+        mensagem: mensagem || '(sem mensagem)',
+        localizacao: aceitouLocal
+            ? (localizacao || '(aceitou, mas não foi possível obter)')
+            : '(não compartilhou)'
+    };
+    // Só inclui "email" se a pessoa preencheu: o FormSubmit usa esse campo como endereço de resposta.
+    if (emailPessoa) dados.email = emailPessoa;
+
+    try {
+        const resposta = await fetch(`https://formsubmit.co/ajax/${EMAIL_DESTINO}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(dados)
+        });
+        if (!resposta.ok) throw new Error('Falha no envio');
+
+        sucessoMsg.querySelector('p').textContent =
+            `Pedido de teste enviado${nome ? ', ' + nome : ''}! Ele chegou ao e-mail do criador do site. Este protótipo não tem atendimento psicológico real.`;
+        formEspecialista.style.display = 'none';
+        sucessoMsg.style.display = 'block';
+    } catch (err) {
+        erroForm.style.display = 'block';
+    } finally {
+        botao.disabled = false;
+        botao.innerHTML = textoOriginal;
+    }
+});
+
+btnNovoPedido.addEventListener('click', () => {
+    formEspecialista.reset();
+    sucessoMsg.style.display = 'none';
+    formEspecialista.style.display = '';
+});
+
+    </script>
+</body>
+</html>
